@@ -1,0 +1,8 @@
+{
+  "name": "ai-it-support-agent",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": { "start": "tsx agent.ts", "check": "tsc --noEmit" },
+  "dependencies": { "@anthropic-ai/sdk": "latest" },
+  "devDependencies": { "tsx": "latest", "typescript": "latest", "@types/node": "latest" }
+}
