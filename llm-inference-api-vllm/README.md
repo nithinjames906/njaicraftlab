@@ -1,6 +1,6 @@
 # Deploy an LLM and Expose an Inference API (vLLM)
 
-Companion code for the NJ AI Craft Lab video **"Deploy Your Own LLM API with vLLM"**.
+Companion code for the NJ AI Craft Lab video **["Deploy Your Own LLM API with vLLM"](https://www.youtube.com/watch?v=L_oMm_FgdFI)**.
 
 Run an open-weight model on your own GPU server and call it with the same
 code you use for OpenAI: `/v1/chat/completions`, `/v1/models`, streaming and so on.
