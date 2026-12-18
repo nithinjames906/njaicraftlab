@@ -10,5 +10,6 @@ practical AI applications and AI agents, built with real code.
 | Project | Video | Stack |
 |---|---|---|
 | [ai-it-support-agent](./ai-it-support-agent) | How AI Agents Work: Tool Calling in TypeScript | TypeScript, Anthropic SDK |
+| [llm-inference-api-vllm](./llm-inference-api-vllm) | Deploy Your Own LLM API with vLLM | vLLM, Docker, Caddy, OpenAI SDK |
 
 Each project folder has its own README with setup and run instructions.

@@ -1,0 +1,38 @@
+# Step 4: vLLM (GPU) behind Caddy (automatic HTTPS).
+# Only Caddy is exposed to the internet; vLLM stays on the private network.
+services:
+  vllm:
+    image: vllm/vllm-openai:latest
+    command: ["--model", "${MODEL}", "--api-key", "${VLLM_API_KEY}"]
+    environment:
+      - HF_TOKEN=${HF_TOKEN}
+    volumes:
+      - ~/.cache/huggingface:/root/.cache/huggingface
+    ipc: host
+    expose:
+      - "8000"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      - DOMAIN=${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on:
+      - vllm
+    restart: unless-stopped
+
+volumes:
+  caddy_data:
