@@ -12,9 +12,10 @@ You'll see whether the agent obeys, then run three fixes.
 
 ```bash
 cd agent-prompt-injection-lab
-python -m venv .venv && source .venv/bin/activate
+python -m venv .venv
+source .venv/bin/activate          # Windows Git Bash: source .venv/Scripts/activate
 pip install -r requirements.txt
-export OPENAI_API_KEY=sk-...          # your key
+cp .env.example .env                 # then edit .env and paste your key after OPENAI_API_KEY=
 python -m attack.run                  # the vulnerable agent
 python -m fixes.fix1_least_privilege  # fix 1
 python -m fixes.fix2_human_approval   # fix 2 (asks you y/N in the terminal)
