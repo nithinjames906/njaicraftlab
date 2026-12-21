@@ -32,7 +32,7 @@ if os.environ.get("AZURE_OPENAI_BASE_URL") and os.environ.get("AZURE_OPENAI_KEY"
     )
     set_default_openai_api("chat_completions")
     set_tracing_disabled(True)        # traces would go to OpenAI, which this setup doesn't use
-    print(f"[setup] Azure OpenAI at {base}, deployment {os.environ['MODEL']}")
+    print(f"[setup] Azure OpenAI, model {os.environ['MODEL']}")  # endpoint not printed: it contains your resource name
 elif not os.environ.get("OPENAI_API_KEY"):
     raise SystemExit(
         "No model credentials found.\n"
