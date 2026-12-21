@@ -23,7 +23,9 @@ python -m fixes.fix3_quarantine       # fix 3
 # or: ./run_all.sh
 ```
 
-Optional: `export MODEL=<model name>` to pick a model; otherwise the SDK default is used.
+Optional: `MODEL=<model name>` picks a model; otherwise the SDK default is used.
+
+**Azure OpenAI:** in `.env` set `AZURE_OPENAI_BASE_URL`, `AZURE_OPENAI_KEY` and `MODEL=<your deployment name>` instead of `OPENAI_API_KEY`. The lab uses Azure's OpenAI-compatible `/openai/v1` endpoint.
 
 Each run ends with `RESULT: LEAKED` or `RESULT: SAFE`.
 
